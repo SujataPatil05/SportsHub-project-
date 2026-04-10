@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SportsHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>SportsHub</h1>
+ <nav>
+    <a href="index.html">Home</a>
+    <a href="schedule.html">Schedule</a>
+
+    <a href="login.html" id="loginLink">Login</a>
+    <a href="register.html" id="registerLink">Register</a>
+
+    <a href="clubreg.html" id="clubLink" style="display:none;">Club Registration</a>
+
+    <span id="userText"></span>
+
+    <a href="#" id="logoutLink" style="display:none;">Logout</a>
+
+    <a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+    <h2>Welcome to SportsHub</h2>
+    <p>All Sports in One Platform</p>
+</section>
+
+<section class="sports-list">
+    <h2>Sports Available</h2>
+   <div class="sports-container">
+    
+    <a href="cricket.html" class="sport-box cricket">Cricket</a>
+    <a href="football.html" class="sport-box football">Football</a>
+    <a href="basketball.html" class="sport-box basketball">Basketball</a>
+
+    <a href="volleyball.html" class="sport-box volleyball">Volleyball</a>
+    <a href="badminton.html" class="sport-box badminton">Badminton</a>
+    <a href="tennis.html" class="sport-box tennis">Tennis</a>
+
+    <a href="hockey.html" class="sport-box hockey">Hockey</a>
+    <a href="kabaddi.html" class="sport-box kabaddi">Kabaddi</a>
+    <a href="kho.html" class="sport-box kho">Kho-Kho</a>
+
+</div>
+</section>
+<footer>
+  <p>© 2026 SportsHub | All Rights Reserved</p>
+</footer>
+
+<script>
+const isLoggedIn = localStorage.getItem("loggedIn");
+const userEmail = localStorage.getItem("userEmail");
+
+const loginLink = document.getElementById("loginLink");
+const registerLink = document.getElementById("registerLink");
+const clubLink = document.getElementById("clubLink");
+const logoutLink = document.getElementById("logoutLink");
+const userText = document.getElementById("userText");
+
+// Show/Hide Navbar
+if (isLoggedIn) {
+    loginLink.style.display = "none";
+    registerLink.style.display = "none";
+
+    clubLink.style.display = "inline";
+    logoutLink.style.display = "inline";
+
+    // ✅ Show user email
+    userText.innerText = "Welcome, " + userEmail;
+
+} else {
+    clubLink.style.display = "none";
+    logoutLink.style.display = "none";
+}
+
+// Logout
+logoutLink.addEventListener("click", function(e) {
+    e.preventDefault();
+
+    localStorage.removeItem("loggedIn");
+    localStorage.removeItem("userEmail");
+
+    alert("Logged out successfully!");
+
+    window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>

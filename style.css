@@ -1,0 +1,280 @@
+body {
+    font-family: Arial;
+    margin: 0;
+    text-align: center;
+}
+
+header {
+    background: black;
+    color: white;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+}
+
+/* .hero {
+    background: gray;
+    color: white;
+    padding: 80px;
+} */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 20px;
+}
+
+.grid div {
+    background: lightblue;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.players {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+    padding: 20px;
+}
+
+.player-card {
+    width: 210px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    text-align: center;    min-height: 250px;}
+
+.player-card img {
+    width: 210px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.intro {
+    max-width: 830px;
+    margin: 10px auto 25px;
+    text-align: justify;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+form {
+    margin-top: 20px;
+}
+
+input, select, textarea {
+    margin: 10px;
+    padding: 10px;
+    width: 220px;
+}
+
+button {
+    padding: 10px 20px;
+    background: black;
+    color: white;
+    border: none;
+}
+
+.grid a {
+    display: block;
+    background: lightblue;
+    padding: 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: black;
+    transition: 0.3s;
+}
+
+.grid a:hover {
+    background: blue;
+    color: white;
+}
+
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0px 10px 20px rgba(0,0,0,0.2);
+}
+
+section {
+  margin: 40px 0;
+}
+
+nav a:hover {
+  color: #00bfff;
+}
+
+.players {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  width: 250px;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  background: black;
+  color: white;
+  margin-top: 40px;
+}
+
+/* .hero {
+  height: 300px;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+              url('sports-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+} */
+
+.hero {
+  height: 350px;
+
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+              url('images/sports-banner.jpg');
+
+  background-size: cover;
+  background-position: center;
+
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.sport-box {
+  background: #8fb7c3;
+  padding: 20px;
+  border-radius: 10px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.sport-box:hover {
+  background: #5f9ea0;
+  transform: scale(1.05);
+}
+
+.sports-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* ✅ FIX */
+  gap: 20px;
+  padding: 20px;
+}
+
+.intro {
+    max-width: 830px;
+    margin: 10px auto 25px;
+    text-align: justify;
+    line-height: 1.6;
+    font-size: 16px;
+
+    word-wrap: break-word;
+    overflow: visible;
+}
+
+
+.sport-box {
+  height: 140px;
+  color: rgb(245, 237, 237);
+  font-size: 40px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dark overlay for readability */
+.sport-box::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  top: 0;
+  left: 0;
+}
+
+.sport-box {
+  position: relative;
+  z-index: 1;
+}
+
+/* Individual Images */
+.cricket {
+  background-image: url('images/cricket.jpg');
+}
+
+.football {
+  background-image: url('images/football.jpg');
+}
+
+.basketball {
+  background-image: url('images/basketball.jpg');
+}
+
+.volleyball {
+  background-image: url('images/volleyball.jpg');
+}
+
+.badminton {
+  background-image: url('images/badminton.jpg');
+}
+
+.tennis {
+  background-image: url('images/tennis.jpg');
+}
+
+.hockey {
+  background-image: url('images/hockey.jpg');
+}
+
+.kabaddi {
+  background-image: url('images/kabaddi.jpg');
+}
+
+.kho {
+  background-image: url('images/kho.jpg');
+}
+
+.sport-box:hover {
+  transform: scale(1.05);
+  transition: 0.3s;
+}
+
+.hero h1 {
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.hero p {
+  font-size: 18px;
+  opacity: 0.9;
+}

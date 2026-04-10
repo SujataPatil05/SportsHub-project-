@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Clubs - SportsHub</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ✅ LOGIN PROTECTION -->
+    <script>
+        if (!localStorage.getItem("loggedIn")) {
+            alert("Please login first!");
+            window.location.href = "login.html";
+        }
+    </script>
+
+    <style>
+        main {
+            padding: 20px;
+        }
+
+        .club-card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+
+        .club-card h3 {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SportsHub</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="myclubs.html">My Clubs</a>
+        <a href="#" id="logoutLink">Logout</a>
+    </nav>
+</header>
+
+<main>
+    <h2>My Joined Clubs</h2>
+    <div id="myClubs"></div>
+</main>
+
+<script>
+async function loadMyClubs() {
+
+    const email = localStorage.getItem("userEmail");
+
+    if (!email) {
+        alert("Please login first!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+        const res = await fetch(`http://localhost:5000/my-clubs/${email}`);
+        const clubs = await res.json();
+
+        const container = document.getElementById("myClubs");
+        container.innerHTML = "";
+
+        if (clubs.length === 0) {
+            container.innerHTML = "<p>No clubs joined yet.</p>";
+            return;
+        }
+
+        clubs.forEach(club => {
+            const div = document.createElement("div");
+            div.className = "club-card";
+
+            div.innerHTML = `
+                <h3>${club.clubName}</h3>
+                <p>Sport: ${club.sport}</p>
+                <button onclick="leaveClub('${club.clubName}')">
+                    Leave Club
+                </button>
+            `;
+
+            container.appendChild(div);
+        });
+
+    } catch (error) {
+        document.getElementById("myClubs").innerHTML =
+            "<p style='color:red;'>Error loading clubs</p>";
+    }
+}
+
+
+// ✅ LEAVE CLUB FUNCTION
+async function leaveClub(clubName) {
+
+    const userEmail = localStorage.getItem("userEmail");
+
+    if (!confirm("Are you sure you want to leave this club?")) return;
+
+    try {
+        const res = await fetch("http://localhost:5000/leave-club", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                userEmail,
+                clubName
+            })
+        });
+
+        const data = await res.text();
+        alert(data);
+
+        // 🔄 Refresh list after leaving
+        loadMyClubs();
+
+    } catch (error) {
+        alert("Error leaving club");
+    }
+}
+
+
+// ✅ Logout
+document.getElementById("logoutLink").addEventListener("click", function (e) {
+    e.preventDefault();
+
+    localStorage.removeItem("loggedIn");
+    localStorage.removeItem("userEmail");
+
+    alert("Logged out successfully!");
+    window.location.href = "login.html";
+});
+
+// Auto load
+loadMyClubs();
+</script>
+</body>
+</html>

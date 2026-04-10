@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cricket - SportsHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>SportsHub</h1>
+    <nav>
+    <a href="index.html">Home</a>
+    <!-- <a href="sports.html">Sports</a> -->
+    <a href="schedule.html">Schedule</a>
+
+    <a href="login.html" id="loginLink">Login</a>
+    <a href="register.html" id="registerLink">Register</a>
+
+    <!-- ✅ ADD HERE -->
+    <a href="myclubs.html" id="myClubsLink" style="display:none;">My Clubs</a>
+
+    <a href="clubreg.html" id="clubLink" style="display:none;">Club Registration</a>
+
+    <span id="userText" style="margin-left:10px; font-weight:bold;"></span>
+
+    <a href="#" id="logoutLink" style="display:none;">Logout</a>
+
+    <a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<main>
+
+    <h1>Cricket</h1>
+
+    <p class="intro"><strong>
+        Cricket is a bat-and-ball sport played between two teams of 11 players on a 
+        circular field, with a 22-yard pitch at the center. The game involves batting, 
+        bowling, and fielding, with the batting team aiming to score runs while the bowling 
+        team tries to dismiss them. Matches can last from a few hours (T20) to five
+         days (Test cricket), making it a unique blend of strategy and endurance.
+    </strong></p>
+
+    <h2>Famous Players</h2>
+
+    <div class="players">
+        <div class="player-card">
+            <img src="sachin.jpg" height="300" width="210">
+            <h3>Sachin Tendulkar</h3>
+        </div>
+
+        <div class="player-card">
+            <img src="msdhoni.jpg">
+            <h3>MS Dhoni</h3>
+        </div>
+
+        <div class="player-card">
+            <img src="Virat.jpeg">
+            <h3>Virat Kohli</h3>
+        </div>
+
+        <div class="player-card">
+            <img src="rohit.jpg">
+            <h3>Rohit Sharma</h3>
+        </div>
+    </div>
+
+    <!-- ✅ Clubs inside main -->
+    <h2>Clubs</h2>
+    <div id="clubs"></div>
+
+</main>
+
+<!-- ✅ Clubs Script -->
+<script src="clubs.js"></script>
+
+<!-- ✅ Navbar Script -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const isLoggedIn = localStorage.getItem("loggedIn");
+    const userEmail = localStorage.getItem("userEmail");
+
+    const loginLink = document.getElementById("loginLink");
+    const registerLink = document.getElementById("registerLink");
+    const clubLink = document.getElementById("clubLink");
+    const logoutLink = document.getElementById("logoutLink");
+    const userText = document.getElementById("userText");
+    const myClubsLink = document.getElementById("myClubsLink"); // ✅ ADD THIS
+
+    if (!loginLink || !registerLink || !clubLink || !logoutLink || !userText || !myClubsLink) return;
+
+    if (isLoggedIn) {
+        loginLink.style.display = "none";
+        registerLink.style.display = "none";
+
+        clubLink.style.display = "inline";
+        logoutLink.style.display = "inline";
+        myClubsLink.style.display = "inline";   // ✅ ADD THIS
+
+        userText.innerText = "Welcome, " + userEmail;
+
+    } else {
+        clubLink.style.display = "none";
+        logoutLink.style.display = "none";
+        myClubsLink.style.display = "none";     // ✅ ADD THIS
+    }
+
+    logoutLink.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        localStorage.removeItem("loggedIn");
+        localStorage.removeItem("userEmail");
+
+        alert("Logged out successfully!");
+
+        window.location.href = "login.html";
+    });
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Badminton - SportsHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>SportsHub</h1>
+
+    <!-- ✅ CORRECT NAVBAR -->
+    <nav>
+    <a href="index.html">Home</a>
+    <!-- <a href="sports.html">Sports</a> -->
+    <a href="schedule.html">Schedule</a>
+
+    <a href="login.html" id="loginLink">Login</a>
+    <a href="register.html" id="registerLink">Register</a>
+
+    <!-- ✅ ADD HERE -->
+    <a href="myclubs.html" id="myClubsLink" style="display:none;">My Clubs</a>
+
+    <a href="clubreg.html" id="clubLink" style="display:none;">Club Registration</a>
+
+    <span id="userText" style="margin-left:10px; font-weight:bold;"></span>
+
+    <a href="#" id="logoutLink" style="display:none;">Logout</a>
+
+    <a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<main>
+    <h1>Badminton</h1>
+
+    <p class="intro">
+        <strong>
+        Badminton is a fast-paced racket sport played indoors or outdoors,
+        involving singles or doubles aiming to score points by landing a
+        shuttlecock in the opponent's court over a net. Modern, physically
+        demanding badminton requires high-speed reflexes, with matches played
+        to 21 points across three sets.
+        </strong>
+    </p>
+
+    <h2>Famous Players</h2>
+
+    <div class="players">
+        <div class="player-card">
+            <img src="lindan.jpg">
+            <h3>Lin Dan</h3>
+        </div>
+
+        <div class="player-card">
+            <img src="pv.png">
+            <h3>PV Sindhu</h3>
+        </div>
+
+        <div class="player-card">
+            <img src="lee.jpg">
+            <h3>Lee Chong Wei</h3>
+        </div>
+
+        <div class="player-card">
+            <img src="carolina.jpg">
+            <h3>Carolina Marin</h3>
+        </div>
+    </div>
+
+    <!-- ✅ CLUBS SECTION -->
+    <h2>Clubs</h2>
+    <div id="clubs"></div>
+
+</main>
+
+<!-- ✅ LOAD CLUBS -->
+<script src="clubs.js"></script>
+
+<!-- ✅ NAVBAR SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const isLoggedIn = localStorage.getItem("loggedIn");
+    const userEmail = localStorage.getItem("userEmail");
+
+    const loginLink = document.getElementById("loginLink");
+    const registerLink = document.getElementById("registerLink");
+    const clubLink = document.getElementById("clubLink");
+    const logoutLink = document.getElementById("logoutLink");
+    const userText = document.getElementById("userText");
+    const myClubsLink = document.getElementById("myClubsLink"); // ✅ ADD THIS
+
+    if (!loginLink || !registerLink || !clubLink || !logoutLink || !userText || !myClubsLink) return;
+
+    if (isLoggedIn) {
+        loginLink.style.display = "none";
+        registerLink.style.display = "none";
+
+        clubLink.style.display = "inline";
+        logoutLink.style.display = "inline";
+        myClubsLink.style.display = "inline";   // ✅ ADD THIS
+
+        userText.innerText = "Welcome, " + userEmail;
+
+    } else {
+        clubLink.style.display = "none";
+        logoutLink.style.display = "none";
+        myClubsLink.style.display = "none";     // ✅ ADD THIS
+    }
+
+    logoutLink.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        localStorage.removeItem("loggedIn");
+        localStorage.removeItem("userEmail");
+
+        alert("Logged out successfully!");
+
+        window.location.href = "login.html";
+    });
+
+});
+</script>
+
+</body>
+</html>

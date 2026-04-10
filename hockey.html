@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hockey - SportsHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>SportsHub</h1>
+  <nav>
+        <a href="index.html">Home</a>
+        <!-- <a href="sports.html">Sports</a> -->
+        <a href="schedule.html">Schedule</a>
+
+        <a href="login.html" id="loginLink">Login</a>
+        <a href="register.html" id="registerLink">Register</a>
+
+        <a href="clubreg.html" id="clubLink" style="display:none;">Club Registration</a>
+
+        <span id="userText" style="margin-left:10px; font-weight:bold;"></span>
+
+        <a href="#" id="logoutLink" style="display:none;">Logout</a>
+
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<main>
+    <h1>Hockey</h1>
+    <p class="intro"><strong>Hockey is a fast-paced team sport, with primary variations 
+        including field hockey (11 players, turf) and ice hockey (6 players, ice). Field 
+        hockey uses sticks to move a hard ball into the opponent's net, popular globally
+         and in the Summer Olympics. Ice hockey, popular in colder climates, features rapid,
+          high-contact gameplay with skates and a puck.</strong></p>
+
+
+    <h2>Famous Players</h2>
+    <div class="players">
+        <div class="player-card"><img src="nooijer.jpg" alt="Teun de Nooijer"><h3>Teun de Nooijer</h3></div>
+        <div class="player-card"><img src="aymar.jpg" alt="Luciana Aymar"><h3>Luciana Aymar</h3></div>
+        <div class="player-card"><img src="dhanraj.jpg" alt="Dhanraj Pillay"><h3>Dhanraj Pillay</h3></div>
+        <div class="player-card"><img src="dwyer.jpg" alt="Jamie Dwyer"><h3>Jamie Dwyer</h3></div>
+    </div>
+
+
+<h2>Clubs</h2>
+<div id="clubs"></div>
+</main>
+<script src="clubs.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const isLoggedIn = localStorage.getItem("loggedIn");
+    const userEmail = localStorage.getItem("userEmail");
+
+    const loginLink = document.getElementById("loginLink");
+    const registerLink = document.getElementById("registerLink");
+    const clubLink = document.getElementById("clubLink");
+    const logoutLink = document.getElementById("logoutLink");
+    const userText = document.getElementById("userText");
+
+    if (!loginLink || !registerLink || !clubLink || !logoutLink || !userText) return;
+
+    if (isLoggedIn) {
+        loginLink.style.display = "none";
+        registerLink.style.display = "none";
+        clubLink.style.display = "inline";
+        logoutLink.style.display = "inline";
+        userText.innerText = "Welcome, " + userEmail;
+    } else {
+        clubLink.style.display = "none";
+        logoutLink.style.display = "none";
+    }
+
+    logoutLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        localStorage.removeItem("loggedIn");
+        localStorage.removeItem("userEmail");
+        alert("Logged out successfully!");
+        window.location.href = "login.html";
+    });
+
+});
+</script>
+
+</body>
+</html>

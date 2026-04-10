@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kho-Kho - SportsHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>SportsHub</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <!-- <a href="sports.html">Sports</a> -->
+    <a href="schedule.html">Schedule</a>
+
+    <a href="login.html" id="loginLink">Login</a>
+    <a href="register.html" id="registerLink">Register</a>
+
+    <!-- ✅ ADD HERE -->
+    <a href="myclubs.html" id="myClubsLink" style="display:none;">My Clubs</a>
+
+    <a href="clubreg.html" id="clubLink" style="display:none;">Club Registration</a>
+
+    <span id="userText" style="margin-left:10px; font-weight:bold;"></span>
+
+    <a href="#" id="logoutLink" style="display:none;">Logout</a>
+
+    <a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<main>
+    <h1>Kho-Kho</h1>
+    <p class="intro"><strong>Kho Kho is a traditional Indian tag sport, dating back over
+         2,000 years, featuring two teams of 12 players (9 on the field). The game involves
+          chasing and defending within a rectangular court, requiring high speed and 
+          strategy. A match consists of two innings of 7-9 minutes each, with teams
+           switching roles to chase or defend.</strong></p>
+
+   
+
+    <h2>Famous Players</h2>
+    <div class="players">
+        <div class="player-card"><img src="sarika.jpg" alt="Sarika Kale"><h3>Sarika Kale</h3></div>
+        <div class="player-card"><img src="ramji.jpg" alt="Chandrakant Tirodkar"><h3>Chandrakant Tirodkar</h3></div>
+        <div class="player-card"><img src="dilip.jpg" alt="Dilip Khandavi"><h3>Dilip Khandavi</h3></div>
+        <div class="player-card"><img src="aswini.jpg" alt="Ashwini Shinde"><h3>Ashwini Shinde</h3></div>
+    </div>
+
+
+<h2>Clubs</h2>
+<div id="clubs"></div>
+</main>
+<script src="clubs.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const isLoggedIn = localStorage.getItem("loggedIn");
+    const userEmail = localStorage.getItem("userEmail");
+
+    const loginLink = document.getElementById("loginLink");
+    const registerLink = document.getElementById("registerLink");
+    const clubLink = document.getElementById("clubLink");
+    const logoutLink = document.getElementById("logoutLink");
+    const userText = document.getElementById("userText");
+    const myClubsLink = document.getElementById("myClubsLink"); // ✅ ADD THIS
+
+    if (!loginLink || !registerLink || !clubLink || !logoutLink || !userText || !myClubsLink) return;
+
+    if (isLoggedIn) {
+        loginLink.style.display = "none";
+        registerLink.style.display = "none";
+
+        clubLink.style.display = "inline";
+        logoutLink.style.display = "inline";
+        myClubsLink.style.display = "inline";   // ✅ ADD THIS
+
+        userText.innerText = "Welcome, " + userEmail;
+
+    } else {
+        clubLink.style.display = "none";
+        logoutLink.style.display = "none";
+        myClubsLink.style.display = "none";     // ✅ ADD THIS
+    }
+
+    logoutLink.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        localStorage.removeItem("loggedIn");
+        localStorage.removeItem("userEmail");
+
+        alert("Logged out successfully!");
+
+        window.location.href = "login.html";
+    });
+
+});
+</script>
+</body>
+</html>

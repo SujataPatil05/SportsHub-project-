@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Club Games Schedule - Sports Hub</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom Style -->
+  <style>
+    body {
+      background-color: #f5f7fa;
+    }
+    h2 {
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">Sports Hub</a>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="container my-5">
+    <h2 class="mb-4">Club Games Schedule</h2>
+
+    <div class="card shadow p-4">
+
+      <!-- Show All Button -->
+      <button class="btn btn-primary mb-3" onclick="showAll()">Show All Matches</button>
+
+      <!-- Date Picker -->
+      <div class="row mb-3">
+        <div class="col-sm-4">
+          <label for="datePicker" class="form-label fw-semibold">Choose a date</label>
+          <input type="date" id="datePicker" class="form-control">
+        </div>
+      </div>
+
+      <!-- Table -->
+      <table class="table table-hover table-bordered text-center">
+        <thead class="table-dark">
+          <tr>
+            <th>Date</th>
+            <th>Sport</th>
+            <th>Match</th>
+            <th>Time</th>
+            <th>Players</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="scheduleBody"></tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center mt-5 p-3 bg-dark text-light">
+    © <span id="year"></span> Sports Hub
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    const schedule = [
+      {
+        date: '2026-03-20',
+        sport: 'Cricket',
+        match: 'Mumbai Mavericks vs Delhi Strikers',
+        time: '10:00',
+        players: ['Anil Desai', 'Rakesh Gupta']
+      },
+      {
+        date: '2026-03-21',
+        sport: 'Football',
+        match: 'Sports Hub FC vs City United',
+        time: '18:00',
+        players: ['Amit Singh', 'Karan Mehta']
+      },
+      {
+        date: '2026-03-22',
+        sport: 'Badminton',
+        match: 'Club Doubles Finals',
+        time: '16:00',
+        players: ['Siddharth Rao', 'Arjun Verma']
+      },
+      {
+        date: '2026-03-23',
+        sport: 'Tennis',
+        match: 'Club Championship Semi-final',
+        time: '15:00',
+        players: ['Rahul Patel', 'Sameer Sharma']
+      },
+      {
+        date: '2026-03-24',
+        sport: 'Volleyball',
+        match: 'Sports Hub Spikers vs Elite Smashers',
+        time: '19:00',
+        players: ['Neha Kulkarni', 'Priya Joshi']
+      }
+    ];
+
+    function getStatus(date) {
+      const today = new Date().toISOString().split('T')[0];
+
+      if (date > today) return "Upcoming";
+      if (date === today) return "Today";
+      return "Completed";
+    }
+
+    function displayScheduleFor(dateISO) {
+      const tbody = document.getElementById('scheduleBody');
+      tbody.innerHTML = '';
+
+      const matches = schedule.filter(event => event.date === dateISO);
+
+      if (matches.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center text-muted">
+              No club games scheduled for this day
+            </td>
+          </tr>`;
+      } else {
+        matches.forEach(event => {
+          const tr = document.createElement('tr');
+
+          const status = getStatus(event.date);
+
+          tr.innerHTML = `
+            <td>${new Date(event.date).toLocaleDateString()}</td>
+            <td>${event.sport}</td>
+            <td>${event.match}</td>
+            <td>${event.time}</td>
+            <td>${event.players.join(', ')}</td>
+            <td>
+              <span class="badge ${
+                status === 'Upcoming' ? 'bg-success' :
+                status === 'Today' ? 'bg-warning text-dark' :
+                'bg-secondary'
+              }">
+                ${status}
+              </span>
+            </td>
+          `;
+
+          tbody.appendChild(tr);
+        });
+      }
+    }
+
+    function showAll() {
+      const tbody = document.getElementById('scheduleBody');
+      tbody.innerHTML = '';
+
+      schedule.forEach(event => {
+        const status = getStatus(event.date);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${new Date(event.date).toLocaleDateString()}</td>
+          <td>${event.sport}</td>
+          <td>${event.match}</td>
+          <td>${event.time}</td>
+          <td>${event.players.join(', ')}</td>
+          <td>${status}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      const todayISO = new Date().toISOString().split('T')[0];
+      const datePicker = document.getElementById('datePicker');
+
+      datePicker.value = todayISO;
+      displayScheduleFor(todayISO);
+
+      datePicker.addEventListener('change', (e) => {
+        displayScheduleFor(e.target.value);
+      });
+
+      // Set footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+    });
+  </script>
+
+</body>
+</html>
